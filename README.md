@@ -29,5 +29,10 @@ Planned Technology Stack
 - Streamlit
 Project Status
 Currently in development.
+
+## Documentation
+
+- [Project Requirements](docs/requirements.md)
+
 Author
 Pratham Mishra
