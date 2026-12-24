@@ -16,6 +16,6 @@ def build_features(df: pd.DataFrame, lags=(1, 7, 14, 28), windows=(7, 14, 28)) -
             [out["store_id"], out["item_id"]], observed=True
         ).transform(lambda s: s.rolling(win, min_periods=1).mean())
 
-    out["dow"] = out["date"].dt.dayofweek
+    out["dow"] = out["date"].dt.day_of_week
     out["is_weekend"] = (out["dow"] >= 5).astype(int)
     return out.dropna().reset_index(drop=True)
