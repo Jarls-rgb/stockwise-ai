@@ -1,46 +1,30 @@
 # StockWise AI
 
-An end-to-end machine learning platform for retail demand
-forecasting and inventory optimization.
+![CI](https://github.com/Jarls-rgb/stockwise-ai/actions/workflows/ci.yml/badge.svg)
 
-## Problem Statement
+An end-to-end machine learning platform for retail demand forecasting and inventory optimization, designed to help retail inventory managers reduce stockouts and overstocking.
 
-Retail businesses often face inventory shortages and
-overstocking due to inaccurate demand estimation.
+## Current Status & Data Note
+- Historical sales are used as a proxy for demand.
+- The current pipeline (`src/stockwise/train.py`) uses a built-in synthetic retail panel fallback when M5 dataset files are not present in `data/raw/`.
+- Inventory metrics (`stockout_rate`, `service_level`, `holding_cost`, `lost_sales_cost`, `total_cost`) use **simulated assumptions**, not observed on-hand inventory.
 
-StockWise AI aims to address this problem by forecasting
-future product demand and generating data-driven
-inventory recommendations.
+## Benchmark Snapshot (Synthetic Panel)
+| Model | MAE | RMSE | WAPE | Bias |
+| :--- | :--- | :--- | :--- | :--- |
+| Baseline (`sales_lag_1`) | 5.44 | 6.77 | 0.30 | -0.08 |
+| `HistGradientBoostingRegressor` | 3.81 | 4.57 | 0.21 | -0.33 |
 
-## Project Objectives
+## Quickstart
+```bash
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1   # Windows PowerShell
+pip install -r requirements.txt
+pip install -e . pytest
 
-- Analyze historical retail sales data.
-- Identify sales trends and seasonal patterns.
-- Develop machine learning models for demand forecasting.
-- Evaluate and compare forecasting models.
-- Generate inventory and restocking recommendations.
-- Develop an interactive dashboard for business insights.
+# Train & evaluate
+python -m stockwise.train
 
-## Planned Technology Stack
-
-- Python
-- NumPy
-- Pandas
-- Scikit-learn
-- XGBoost
-- LightGBM
-- PostgreSQL
-- FastAPI
-- Streamlit
-
-## Project Status
-
-Currently in development.
-
-## Documentation
-
-- [Project Requirements](docs/requirements.md)
-
-## Author
-
-Pratham Mishra
+# Run tests
+pytest -q
+```
